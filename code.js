@@ -76,7 +76,9 @@ script.onload = async function() {
         }
         previousText = currentText;
 
-        let fileName = `${emojiName}.png`;
+        const paddedIndex = String(i + 1).padStart(3, '0');
+        let fileName = `${paddedIndex}_${emojiName}.png`;
+        
         const task = fetch(imgUrl)
             .then(response => response.blob())
             .then(blob => {

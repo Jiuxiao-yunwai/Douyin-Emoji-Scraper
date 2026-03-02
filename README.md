@@ -1,6 +1,6 @@
 # 抖音网页版表情包自动化提取器 (Douyin Emoji Scraper)
 
-这是一个轻量级的前端自动化脚本，专为抖音网页版（Douyin Web）聊天界面设计。它能够在浏览器控制台中运行，自动遍历“全部表情”面板，通过“模拟交互”机制截获表情的官方命名，并最终将所有表情打包成一个命名整齐的 .zip 文件供用户下载。
+这是一个轻量级的前端自动化脚本，专为抖音网页版聊天界面设计。它能够在浏览器控制台中运行，自动遍历“全部表情”面板，通过模拟交互截获表情的官方命名，并最终将所有表情打包成一个命名整齐的 .zip 文件供用户下载。
 
 ## 使用指南
 
@@ -109,7 +109,9 @@ script.onload = async function() {
         }
         previousText = currentText;
 
-        let fileName = `${emojiName}.png`;
+        const paddedIndex = String(i + 1).padStart(3, '0');
+        let fileName = `${paddedIndex}_${emojiName}.png`;
+        
         const task = fetch(imgUrl)
             .then(response => response.blob())
             .then(blob => {
@@ -140,6 +142,7 @@ script.onload = async function() {
     });
 };
 ```
+
 </details>
 
 
